@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Software para tu negocio · Desarrollo Pampa</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="interaccion.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" aria-label="Desarrollo Pampa, inicio" href="index.html"
+          ><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+            <rect width="12" height="25" rx="3" fill="#103B3F" />
+            <path
+              d="M18 0H27.5A12.5 12.5 0 0 1 27.5 25H18A3 3 0 0 1 15 22V3A3 3 0 0 1 18 0Z"
+              fill="#9cbc31"
+            />
+            <rect y="28" width="12" height="12" rx="3" fill="#5c8fe4" /></svg
+          ><span>Desarrollo<br />Pampa</span></a
+        ><button
+          class="menu"
+          aria-label="Abrir navegación"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <svg
+            class="icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 7h18M3 12h18M3 17h18" />
+          </svg>
+        </button>
+        <nav id="nav">
+          <a href="index.html#soluciones">Soluciones</a
+          ><a href="index.html#a-medida">A medida</a
+          ><a href="index.html#metodo">Cómo trabajamos</a
+          ><a class="btn small" href="#contacto"
+            >Hablemos
+            <svg
+              class="icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      <section class="wrap hero">
+        <div class="intro">
+          <h1>Tu negocio tiene su forma.<br /><em>Tu software también.</em></h1>
+          <p>
+            Sistemas para gestionar, vender y atender. Elegí uno de nuestros
+            productos o construyamos el que tu negocio necesita.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#soluciones"
+              >Explorar soluciones
+              <svg
+                class="icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h15m-6-6 6 6-6 6" /></svg></a
+            ><a class="plain" href="#contacto"
+              >Contanos tu proyecto
+              <svg
+                class="icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="atlas">
+          <div class="atlas-head">
+            <span class="mono">Campo de soluciones</span
+            ><span class="compass" aria-hidden="true">✳</span>
+          </div>
+          <div class="map" role="group" aria-label="Elegí un producto">
+            <button data-lote="tienda" aria-pressed="false">
+              <svg
+                class="icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="m4 7 2-4h12l2 4v3a3 3 0 0 1-5 2 4 4 0 0 1-6 0 3 3 0 0 1-5-2Zm1 7v7h14v-7m-10 7v-5h4v5"
+                /></svg
+              >Tienda</button
+            ><button data-lote="turnos" aria-pressed="false">
+              <svg
+                class="icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="16" rx="3" />
+                <path d="M7 2v6m10-6v6M3 11h18m-14 4h3m3 0h3" /></svg
+              >Turnos</button
+            ><button data-lote="taller" aria-pressed="true">
+              <svg
+                class="icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 2s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13Z" />
+                <path d="M8 15a4 4 0 0 0 4 4" /></svg
+              >Lubricentros
+            </button>
+          </div>
+          <div class="atlas-detail" aria-live="polite">
+            <div>
+              <span class="mono" id="taskLabel">Lubricentros</span
+              ><strong id="task">Consultá el historial por patente.</strong>
+            </div>
+            <a
+              id="taskLink"
+              href="lubricentros.html"
+              aria-label="Ver ficha de Lubricentros"
+              ><svg
+                class="icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h15m-6-6 6 6-6 6" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="band" id="soluciones">
+        <div class="wrap">
+          <div class="sectionhead"><h2>Soluciones para tu negocio.</h2></div>
+          <div class="cards">
+            <article class="card taller" id="taller">
+              <div class="cardtop">
+                <span class="symbol"
+                  ><svg
+                    class="icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13Z" />
+                    <path d="M8 15a4 4 0 0 0 4 4" /></svg></span
+                ><span class="mono">Lubricentros</span>
+              </div>
+              <h3>Del taller al mostrador</h3>
+              <p>
+                Consultá los servicios por patente y llevá el control del
+                aceite, los filtros y la venta.
+              </p>
+              <a class="plain" href="lubricentros.html"
+                >Ver ficha de producto
+                <svg
+                  class="icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </article>
+            <article class="card turnos" id="turnos">
+              <div class="cardtop">
+                <span class="symbol"
+                  ><svg
+                    class="icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="5" width="18" height="16" rx="3" />
+                    <path d="M7 2v6m10-6v6M3 11h18m-14 4h3m3 0h3" /></svg></span
+                ><span class="mono">Turnos</span>
+              </div>
+              <h3>Una agenda compartida</h3>
+              <p>
+                Ofrecé horarios disponibles y recibí reservas de tus clientes
+                desde la misma agenda.
+              </p>
+              <a
+                class="plain"
+                href="mailto:estudiodesarrollospampa@gmail.com?subject=Consulta%20sobre%20Turnos"
+                >Consultar por Turnos
+                <svg
+                  class="icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </article>
+            <article class="card tienda" id="tienda">
+              <div class="cardtop">
+                <span class="symbol"
+                  ><svg
+                    class="icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="m4 7 2-4h12l2 4v3a3 3 0 0 1-5 2 4 4 0 0 1-6 0 3 3 0 0 1-5-2Zm1 7v7h14v-7m-10 7v-5h4v5"
+                    /></svg></span
+                ><span class="mono">Tienda online</span>
+              </div>
+              <h3>Del catálogo al pedido</h3>
+              <p>
+                Mostrá tus productos, organizá sus variantes y recibí el pedido
+                armado por WhatsApp.
+              </p>
+              <a
+                class="plain"
+                href="mailto:estudiodesarrollospampa@gmail.com?subject=Consulta%20sobre%20Tienda"
+                >Consultar por Tienda
+                <svg
+                  class="icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="a-medida" class="wrap modes">
+        <div>
+          <h2>Una base común.<br />Cada negocio, lo suyo.</h2>
+          <p>
+            Desarrollamos los productos y trabajamos con vos para llevarlos a tu
+            operación.
+          </p>
+        </div>
+        <dl>
+          <dt>Listo para usar</dt>
+          <dd>Empezá con las funciones que ya trae el producto.</dd>
+          <dt>Adaptado a vos</dt>
+          <dd>Revisamos qué conviene ajustar a tus datos y procesos.</dd>
+          <dt>Desarrollo a medida</dt>
+          <dd>
+            Si necesitás conectar sistemas o resolver un proceso propio,
+            definimos el alcance y lo construimos.
+          </dd>
+        </dl>
+      </section>
+      <section id="metodo" class="band">
+        <div class="wrap">
+          <h2>Cómo trabajamos</h2>
+          <div class="steps">
+            <div>
+              <h3>Entendemos tu operación</h3>
+              <p>
+                Recorremos una tarea de principio a fin y acordamos qué tiene
+                que resolver el sistema.
+              </p>
+            </div>
+            <div>
+              <h3>Probamos con vos</h3>
+              <p>
+                Diseñamos el recorrido, desarrollamos lo acordado y lo revisamos
+                con quienes lo van a usar.
+              </p>
+            </div>
+            <div>
+              <h3>Lo ponemos en marcha</h3>
+              <p>
+                Acompañamos la implementación y priorizamos juntos los próximos
+                ajustes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="closing" id="contacto">
+        <div class="wrap endrow">
+          <div>
+            <h2>¿Qué necesitás resolver?</h2>
+            <p>
+              Contanos qué hacés hoy y qué te gustaría que el software hiciera
+              por vos.
+            </p>
+          </div>
+          <a
+            class="btn lime"
+            href="mailto:estudiodesarrollospampa@gmail.com?subject=Consulta%20sobre%20un%20proyecto"
+            >Escribir al equipo
+            <svg
+              class="icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <footer class="wrap bar">
+        <a class="brand" aria-label="Desarrollo Pampa, inicio" href="index.html"
+          ><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+            <rect width="12" height="25" rx="3" fill="#103B3F" />
+            <path
+              d="M18 0H27.5A12.5 12.5 0 0 1 27.5 25H18A3 3 0 0 1 15 22V3A3 3 0 0 1 18 0Z"
+              fill="#9cbc31"
+            />
+            <rect y="28" width="12" height="12" rx="3" fill="#5c8fe4" /></svg
+          ><span>Desarrollo<br />Pampa</span></a
+        ><span>Córdoba, Argentina</span
+        ><a href="mailto:estudiodesarrollospampa@gmail.com"
+          >Contacto por correo ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

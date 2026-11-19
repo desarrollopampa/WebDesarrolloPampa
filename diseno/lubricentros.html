@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Sistema para lubricentros · Desarrollo Pampa</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="interaccion.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" aria-label="Desarrollo Pampa, inicio" href="index.html"
+          ><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+            <rect width="12" height="25" rx="3" fill="#103B3F" />
+            <path
+              d="M18 0H27.5A12.5 12.5 0 0 1 27.5 25H18A3 3 0 0 1 15 22V3A3 3 0 0 1 18 0Z"
+              fill="#9cbc31"
+            />
+            <rect y="28" width="12" height="12" rx="3" fill="#5c8fe4" /></svg
+          ><span>Desarrollo<br />Pampa</span></a
+        ><button
+          class="menu"
+          aria-label="Abrir navegación"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <svg
+            class="icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 7h18M3 12h18M3 17h18" />
+          </svg>
+        </button>
+        <nav id="nav">
+          <a href="index.html#soluciones">Soluciones</a
+          ><a href="index.html#a-medida">A medida</a
+          ><a href="index.html#metodo">Cómo trabajamos</a
+          ><a class="btn small" href="#contacto"
+            >Hablemos
+            <svg
+              class="icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      <div class="wrap breadcrumb">
+        <a href="index.html#soluciones">Soluciones</a
+        ><span>/</span> Lubricentros
+      </div>
+      <section class="wrap producthero">
+        <div class="intro">
+          <span class="producttag"
+            ><svg
+              class="icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13Z" />
+              <path d="M8 15a4 4 0 0 0 4 4" />
+            </svg>
+            Sistema para lubricentros</span
+          >
+          <h1>Cada patente,<br />una <em>historia.</em></h1>
+          <p>
+            Cuando vuelve un vehículo, sabés qué aceite llevó, qué filtro
+            cambiaste y a qué kilometraje le toca el próximo servicio.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#contacto"
+              >Pedir una demo
+              <svg
+                class="icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h15m-6-6 6 6-6 6" /></svg></a
+            ><a class="plain" href="#recorrido"
+              >Ver cómo funciona
+              <svg
+                class="icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h15m-6-6 6 6-6 6" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure class="screen">
+          <div class="screenbar">
+            <span class="mono"
+              ><svg
+                class="icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 2s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13Z" />
+                <path d="M8 15a4 4 0 0 0 4 4" />
+              </svg>
+              POS &amp; Taller</span
+            ><span>Datos de muestra</span>
+          </div>
+          <button
+            class="shot"
+            data-zoom
+            aria-label="Ampliar captura del historial de servicios"
+          >
+            <picture
+              ><source
+                media="(max-width:600px)"
+                srcset="assets/historial-movil.png" />
+              <img
+                src="assets/historial.png"
+                alt="Historial de AB 123 CD con aceite 5W-40, filtro de aceite, último kilometraje y próximo cambio."
+            /></picture>
+          </button>
+          <figcaption>
+            Historial de servicios por patente<button
+              class="enlarge"
+              data-zoom
+              aria-label="Ampliar captura"
+            >
+              <svg
+                class="icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="6" />
+                <path d="m15 15 5 5M7 10h6m-3-3v6" />
+              </svg>
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="recorrido" class="band">
+        <div class="wrap">
+          <h2>Una visita al taller, paso a paso.</h2>
+          <div class="steps">
+            <div>
+              <span class="mono index">01 / 03</span>
+              <h3>Buscá la patente</h3>
+              <p>
+                Encontrá el vehículo y revisá los servicios registrados antes de
+                abrir una nueva orden.
+              </p>
+            </div>
+            <div>
+              <span class="mono index">02 / 03</span>
+              <h3>Registrá el trabajo</h3>
+              <p>
+                Cargá el kilometraje, los litros de aceite y los filtros
+                utilizados en el servicio.
+              </p>
+            </div>
+            <div>
+              <span class="mono index">03 / 03</span>
+              <h3>Volvé a la ficha</h3>
+              <p>
+                Consultá el detalle de la visita y el próximo cambio recomendado
+                cuando regrese el vehículo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap modes">
+        <div>
+          <h2>¿Qué cubre<br />el sistema?</h2>
+          <p>La demo recorre el circuito de atención de tu taller.</p>
+        </div>
+        <dl>
+          <dt>Vehículos y servicios</dt>
+          <dd>
+            Ficha por patente, insumos, kilometraje y observaciones por visita.
+          </dd>
+          <dt>Mostrador y stock</dt>
+          <dd>Venta de artículos por unidad y despacho de aceite por litro.</dd>
+          <dt>Adaptaciones</dt>
+          <dd>
+            Si necesitás migrar registros o conectar otra herramienta, revisamos
+            el alcance con vos antes de cotizar.
+          </dd>
+        </dl>
+      </section>
+      <section class="closing" id="contacto">
+        <div class="wrap endrow">
+          <div>
+            <h2>Veamos cómo funciona en tu lubricentro.</h2>
+            <p>
+              Pedí una demo y recorré el circuito de un servicio con nuestro
+              equipo.
+            </p>
+          </div>
+          <a
+            class="btn lime"
+            href="mailto:estudiodesarrollospampa@gmail.com?subject=Demo%20de%20Lubricentros"
+            >Pedir demo por correo
+            <svg
+              class="icon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+      </section>
+      <footer class="wrap bar">
+        <a class="brand" aria-label="Desarrollo Pampa, inicio" href="index.html"
+          ><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+            <rect width="12" height="25" rx="3" fill="#103B3F" />
+            <path
+              d="M18 0H27.5A12.5 12.5 0 0 1 27.5 25H18A3 3 0 0 1 15 22V3A3 3 0 0 1 18 0Z"
+              fill="#9cbc31"
+            />
+            <rect y="28" width="12" height="12" rx="3" fill="#5c8fe4" /></svg
+          ><span>Desarrollo<br />Pampa</span></a
+        ><span>Córdoba, Argentina</span
+        ><a href="mailto:estudiodesarrollospampa@gmail.com"
+          >Contacto por correo ↗</a
+        >
+      </footer>
+      <dialog aria-labelledby="zoom-title">
+        <div class="dialoghead">
+          <strong id="zoom-title"
+            >Historial de servicios · Datos de muestra</strong
+          ><button data-close>Cerrar ×</button>
+        </div>
+        <div
+          class="scrollshot"
+          tabindex="0"
+          aria-label="Captura ampliada, desplazable"
+        >
+          <picture
+            ><source
+              media="(max-width:600px)"
+              srcset="assets/historial-movil-completo.png" />
+            <img
+              src="assets/historial.png"
+              alt="Vista ampliada del historial. Último servicio a los 82.500 km, próximo cambio a los 92.500 km. Se utilizaron cuatro litros de aceite y un filtro."
+          /></picture>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>
