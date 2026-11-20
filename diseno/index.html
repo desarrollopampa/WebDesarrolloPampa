@@ -6,9 +6,10 @@
     <meta name="robots" content="noindex" />
     <title>Software para tu negocio · Desarrollo Pampa</title>
     <link rel="stylesheet" href="estilos.css" />
+    <link rel="stylesheet" href="inicio.css" />
     <script src="interaccion.js" defer></script>
   </head>
-  <body>
+  <body class="home">
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header>
       <div class="wrap bar">
@@ -66,262 +67,184 @@
       </div>
     </header>
     <main id="contenido">
-      <section class="wrap hero">
-        <div class="intro">
-          <h1>Tu negocio tiene su forma.<br /><em>Tu software también.</em></h1>
-          <p>
-            Sistemas para gestionar, vender y atender. Elegí uno de nuestros
-            productos o construyamos el que tu negocio necesita.
-          </p>
-          <div class="actions">
-            <a class="btn" href="#soluciones"
-              >Explorar soluciones
-              <svg
-                class="icon"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h15m-6-6 6 6-6 6" /></svg></a
-            ><a class="plain" href="#contacto"
-              >Contanos tu proyecto
-              <svg
-                class="icon"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M6 5h13v13" /></svg
-            ></a>
-          </div>
-        </div>
-        <div class="atlas">
-          <div class="atlas-head">
-            <span class="mono">Campo de soluciones</span
-            ><span class="compass" aria-hidden="true">✳</span>
-          </div>
-          <div class="map" role="group" aria-label="Elegí un producto">
-            <button data-lote="tienda" aria-pressed="false">
-              <svg
-                class="icon"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="m4 7 2-4h12l2 4v3a3 3 0 0 1-5 2 4 4 0 0 1-6 0 3 3 0 0 1-5-2Zm1 7v7h14v-7m-10 7v-5h4v5"
-                /></svg
-              >Tienda</button
-            ><button data-lote="turnos" aria-pressed="false">
-              <svg
-                class="icon"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="5" width="18" height="16" rx="3" />
-                <path d="M7 2v6m10-6v6M3 11h18m-14 4h3m3 0h3" /></svg
-              >Turnos</button
-            ><button data-lote="taller" aria-pressed="true">
-              <svg
-                class="icon"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 2s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13Z" />
-                <path d="M8 15a4 4 0 0 0 4 4" /></svg
-              >Lubricentros
-            </button>
-          </div>
-          <div class="atlas-detail" aria-live="polite">
-            <div>
-              <span class="mono" id="taskLabel">Lubricentros</span
-              ><strong id="task">Consultá el historial por patente.</strong>
+      <section class="cover">
+        <picture class="terrain"
+          ><source
+            media="(max-width:640px)"
+            srcset="assets/surcos-movil.webp" />
+          <img src="assets/surcos.webp" alt="" fetchpriority="high"
+        /></picture>
+        <div class="cover-inner wrap">
+          <div class="intro">
+            <h1>
+              <span>Tu negocio tiene</span> <span>su forma.</span>
+              <em>Tu software también.</em>
+            </h1>
+            <p>
+              Sistemas para gestionar, vender y atender. Elegí uno de nuestros
+              productos o construyamos el que tu negocio necesita.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#soluciones"
+                >Explorar soluciones
+                <svg
+                  class="icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h15m-6-6 6 6-6 6" /></svg></a
+              ><a class="plain" href="#contacto"
+                >Contanos tu proyecto
+                <svg
+                  class="icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" /></svg
+              ></a>
             </div>
-            <a
-              id="taskLink"
-              href="lubricentros.html"
-              aria-label="Ver ficha de Lubricentros"
-              ><svg
-                class="icon"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h15m-6-6 6 6-6 6" /></svg
-            ></a>
           </div>
+          <nav class="plots" aria-label="Campo de soluciones">
+            <a class="plot plot-taller" href="#taller"
+              ><span class="beacon" aria-hidden="true"></span>Lubricentros<span
+                aria-hidden="true"
+                >↗</span
+              ></a
+            ><a class="plot plot-turnos" href="#turnos"
+              ><span class="beacon" aria-hidden="true"></span>Turnos<span
+                aria-hidden="true"
+                >↗</span
+              ></a
+            ><a class="plot plot-tienda" href="#tienda"
+              ><span class="beacon" aria-hidden="true"></span>Tienda<span
+                aria-hidden="true"
+                >↗</span
+              ></a
+            >
+          </nav>
         </div>
       </section>
-      <section class="band" id="soluciones">
+      <section id="soluciones" class="catalog">
         <div class="wrap">
-          <div class="sectionhead"><h2>Soluciones para tu negocio.</h2></div>
-          <div class="cards">
-            <article class="card taller" id="taller">
-              <div class="cardtop">
-                <span class="symbol"
-                  ><svg
-                    class="icon"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+          <h2>Soluciones para tu negocio.</h2>
+          <div class="catalog-list">
+            <details id="taller" class="entry" name="producto" open>
+              <summary>
+                <span>Lubricentros</span
+                ><span class="fold" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <div>
+                  <h3>Del taller al mostrador</h3>
+                  <p>
+                    Consultá los servicios por patente y llevá el control del
+                    aceite, los filtros y la venta.
+                  </p>
+                  <a class="text-link" href="lubricentros.html"
+                    >Ver ficha de producto <span aria-hidden="true">↗</span></a
                   >
-                    <path d="M12 2s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13Z" />
-                    <path d="M8 15a4 4 0 0 0 4 4" /></svg></span
-                ><span class="mono">Lubricentros</span>
+                </div>
+                <figure class="sample sample-taller">
+                  <picture
+                    ><source
+                      media="(max-width:640px)"
+                      srcset="assets/historial-movil.png" />
+                    <img
+                      src="assets/historial.png"
+                      alt="Ficha del vehículo de muestra AB 123 CD con kilometraje y próximo cambio."
+                  /></picture>
+                  <figcaption>
+                    Historial por patente <span>Datos de muestra</span>
+                  </figcaption>
+                </figure>
               </div>
-              <h3>Del taller al mostrador</h3>
-              <p>
-                Consultá los servicios por patente y llevá el control del
-                aceite, los filtros y la venta.
-              </p>
-              <a class="plain" href="lubricentros.html"
-                >Ver ficha de producto
-                <svg
-                  class="icon"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg
-              ></a>
-            </article>
-            <article class="card turnos" id="turnos">
-              <div class="cardtop">
-                <span class="symbol"
-                  ><svg
-                    class="icon"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+            </details>
+            <details id="turnos" class="entry" name="producto">
+              <summary>
+                <span>Turnos</span><span class="fold" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <div>
+                  <h3>Una agenda compartida</h3>
+                  <p>
+                    Ofrecé horarios disponibles y recibí reservas de tus
+                    clientes desde la misma agenda.
+                  </p>
+                  <a
+                    class="text-link"
+                    href="mailto:estudiodesarrollospampa@gmail.com?subject=Consulta%20sobre%20Turnos"
+                    >Consultar por Turnos <span aria-hidden="true">↗</span></a
                   >
-                    <rect x="3" y="5" width="18" height="16" rx="3" />
-                    <path d="M7 2v6m10-6v6M3 11h18m-14 4h3m3 0h3" /></svg></span
-                ><span class="mono">Turnos</span>
+                </div>
+                <figure class="sample sample-turnos">
+                  <div class="specimen">
+                    <div class="mono">Horarios disponibles</div>
+                    <strong>Jueves 19</strong>
+                    <ul class="hours">
+                      <li>09:00</li>
+                      <li>10:30</li>
+                      <li>14:00</li>
+                    </ul>
+                  </div>
+                  <figcaption>
+                    Reserva de turnos <span>Ejemplo ilustrativo</span>
+                  </figcaption>
+                </figure>
               </div>
-              <h3>Una agenda compartida</h3>
-              <p>
-                Ofrecé horarios disponibles y recibí reservas de tus clientes
-                desde la misma agenda.
-              </p>
-              <a
-                class="plain"
-                href="mailto:estudiodesarrollospampa@gmail.com?subject=Consulta%20sobre%20Turnos"
-                >Consultar por Turnos
-                <svg
-                  class="icon"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg
-              ></a>
-            </article>
-            <article class="card tienda" id="tienda">
-              <div class="cardtop">
-                <span class="symbol"
-                  ><svg
-                    class="icon"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+            </details>
+            <details id="tienda" class="entry" name="producto">
+              <summary>
+                <span>Tienda online</span
+                ><span class="fold" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <div>
+                  <h3>Del catálogo al pedido</h3>
+                  <p>
+                    Mostrá tus productos, organizá sus variantes y recibí el
+                    pedido armado por WhatsApp.
+                  </p>
+                  <a
+                    class="text-link"
+                    href="mailto:estudiodesarrollospampa@gmail.com?subject=Consulta%20sobre%20Tienda"
+                    >Consultar por Tienda <span aria-hidden="true">↗</span></a
                   >
-                    <path
-                      d="m4 7 2-4h12l2 4v3a3 3 0 0 1-5 2 4 4 0 0 1-6 0 3 3 0 0 1-5-2Zm1 7v7h14v-7m-10 7v-5h4v5"
-                    /></svg></span
-                ><span class="mono">Tienda online</span>
+                </div>
+                <figure class="sample sample-tienda">
+                  <div class="specimen">
+                    <div class="mono">Detalle del pedido</div>
+                    <strong>Remera básica</strong>
+                    <dl class="order">
+                      <div>
+                        <dt>Variante</dt>
+                        <dd>Grafito · M</dd>
+                      </div>
+                      <div>
+                        <dt>Cantidad</dt>
+                        <dd>1 unidad</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <figcaption>
+                    Catálogo y variantes <span>Ejemplo ilustrativo</span>
+                  </figcaption>
+                </figure>
               </div>
-              <h3>Del catálogo al pedido</h3>
-              <p>
-                Mostrá tus productos, organizá sus variantes y recibí el pedido
-                armado por WhatsApp.
-              </p>
-              <a
-                class="plain"
-                href="mailto:estudiodesarrollospampa@gmail.com?subject=Consulta%20sobre%20Tienda"
-                >Consultar por Tienda
-                <svg
-                  class="icon"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg
-              ></a>
-            </article>
+            </details>
           </div>
         </div>
       </section>

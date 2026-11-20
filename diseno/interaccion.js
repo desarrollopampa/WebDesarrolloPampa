@@ -21,45 +21,17 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const lots = {
-  taller: {
-    name: "Lubricentros",
-    task: "Consultá el historial por patente.",
-    url: "lubricentros.html",
-    color: "#f4a27c",
-    action: "Ver ficha de Lubricentros",
-  },
-  turnos: {
-    name: "Turnos",
-    task: "Elegí un horario disponible.",
-    url: "#turnos",
-    color: "#a9c8f5",
-    action: "Ver solución de Turnos",
-  },
-  tienda: {
-    name: "Tienda",
-    task: "Pasá del catálogo al pedido.",
-    url: "#tienda",
-    color: "#d6f46a",
-    action: "Ver solución de Tienda",
-  },
-};
+// A product link also opens its matching entry when returning via browser history.
+function openLinkedProduct() {
+  const entry = document.getElementById(location.hash.slice(1));
+  if (entry instanceof HTMLDetailsElement) entry.open = true;
+}
 
-const buttons = document.querySelectorAll("[data-lote]");
-buttons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const selected = lots[button.dataset.lote];
-    buttons.forEach((item) =>
-      item.setAttribute("aria-pressed", String(item === button)),
-    );
-    document.querySelector("#taskLabel").textContent = selected.name;
-    document.querySelector("#task").textContent = selected.task;
-    const link = document.querySelector("#taskLink");
-    link.href = selected.url;
-    link.setAttribute("aria-label", selected.action);
-    document
-      .querySelector(".atlas-detail")
-      .style.setProperty("--accent", selected.color);
+window.addEventListener("hashchange", openLinkedProduct);
+openLinkedProduct();
+document.querySelectorAll(".plot").forEach((link) => {
+  link.addEventListener("click", () => {
+    document.querySelector(link.hash).open = true;
   });
 });
 
