@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import PMark from './PMark.vue'
+import { vIman } from '@/composables/useIman'
 
 const canvas = ref<HTMLCanvasElement | null>(null)
 const host = ref<HTMLElement | null>(null)
 const sembrados = ref(0)
+const montado = ref(false)
+const linea1 = 'Cada negocio funciona distinto.'.split(' ')
+const linea2 = 'Su software también.'.split(' ')
 
 type Rgb = [number, number, number]
 interface Tile {
@@ -28,7 +32,7 @@ const BASE_BOWL = hex('#1E5A5E')
 const LIMA = hex('#D6F46A')
 const SEMILLAS: Rgb[] = [hex('#D6F46A'), hex('#A9C8F5'), hex('#F4A27C'), hex('#F4F6F0')]
 
-const BOWL = new Path2D('M18 0H27.5A12.5 12.5 0 0 1 27.5 25H18A3 3 0 0 1 15 22V3A3 3 0 0 1 18 0Z')
+let bowl: Path2D | null = null
 
 let tiles: Tile[] = []
 let cell = 56
@@ -41,6 +45,10 @@ let ctx: CanvasRenderingContext2D | null = null
 let dpr = 1
 let reduced = false
 let ro: ResizeObserver | null = null
+let io: IntersectionObserver | null = null
+let visible = true
+let brisa = 0
+let fuerza = 0.9
 
 const layout = () => {
   const c = canvas.value
@@ -87,7 +95,7 @@ const drawP = (t: Tile, color: Rgb | null) => {
   ctx.roundRect(0, 28, 12, 12, 3)
   ctx.fill()
   ctx.fillStyle = mix(BASE_BOWL, target, k)
-  ctx.fill(BOWL)
+  ctx.fill((bowl ??= new Path2D('M18 0H27.5A12.5 12.5 0 0 1 27.5 25H18A3 3 0 0 1 15 22V3A3 3 0 0 1 18 0Z')))
   ctx.restore()
 }
 
@@ -101,7 +109,7 @@ const draw = (now: number) => {
   for (const t of tiles) {
     if (!reduced && elapsed < 2.4) {
       const frente = elapsed * 1.1 - (t.x / cols) * 1.2 - (t.y / rows) * 0.35
-      if (frente > 0 && frente < 0.5) t.e = Math.max(t.e, Math.sin((frente / 0.5) * Math.PI) * 0.9)
+      if (frente > 0 && frente < 0.5) t.e = Math.max(t.e, Math.sin((frente / 0.5) * Math.PI) * fuerza)
     }
     if (mouse) {
       const cx = t.x * cell + cell / 2
@@ -154,6 +162,13 @@ const onClick = (ev: MouseEvent) => {
   else kick()
 }
 
+const soplar = () => {
+  if (reduced || !visible || document.visibilityState !== 'visible') return
+  start = performance.now()
+  fuerza = 0.4
+  kick()
+}
+
 onMounted(() => {
   reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   start = performance.now()
@@ -161,11 +176,21 @@ onMounted(() => {
   kick()
   ro = new ResizeObserver(() => layout())
   if (host.value) ro.observe(host.value)
+  io = new IntersectionObserver(([e]) => {
+    visible = !!e?.isIntersecting
+  })
+  if (host.value) io.observe(host.value)
+  brisa = window.setInterval(soplar, 7000)
+  requestAnimationFrame(() => {
+    montado.value = true
+  })
 })
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf)
   ro?.disconnect()
+  io?.disconnect()
+  window.clearInterval(brisa)
 })
 </script>
 
@@ -174,6 +199,7 @@ onBeforeUnmount(() => {
     id="inicio"
     ref="host"
     class="relative min-h-[100svh] overflow-hidden bg-petroleo text-niebla"
+    data-cursor-label="Activar"
     @pointermove="onMove"
     @pointerleave="onLeave"
     @click="onClick"
@@ -181,26 +207,31 @@ onBeforeUnmount(() => {
     <canvas ref="canvas" class="absolute inset-0 block" aria-hidden="true"></canvas>
 
     <div class="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-4 pb-10 pt-28 sm:px-8 lg:px-12 lg:pb-14">
-      <div class="pointer-events-auto max-w-[760px] rounded-[18px] bg-petroleo/95 p-6 ring-1 ring-white/10 sm:p-9">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-cielo">
-          Lote 00 · Córdoba, Argentina · Software por lotes
-        </p>
-        <h1 class="mt-5 font-display text-[clamp(2.3rem,min(5.4vw,8vh),4.9rem)] font-bold leading-[0.92] tracking-[-0.035em]">
-          Una familia del interior que siembra
-          <span class="text-lima">software</span> para negocios reales.
+      <div data-cursor-label="" class="pointer-events-auto max-w-[760px] rounded-[18px] bg-petroleo/95 p-6 ring-1 ring-white/10 sm:p-9">
+        <h1 class="font-display text-[clamp(2.3rem,min(5.4vw,8vh),4.9rem)] font-bold leading-[0.92] tracking-[-0.035em]">
+          <span class="aparece block font-mono text-xs font-normal uppercase leading-normal tracking-[0.18em] text-cielo" style="--d: 80ms">Software a medida en Córdoba, Argentina</span>
+          <span class="sr-only">Cada negocio funciona distinto. Su software también.</span>
+          <span class="mt-5 block" aria-hidden="true">
+            <template v-for="(w, i) in linea1" :key="`a${i}`"><span class="brote"><span :style="{ '--i': i }">{{ w }}</span></span>{{ ' ' }}</template>
+          </span>
+          <span class="block text-lima" aria-hidden="true">
+            <span class="surcado" :class="{ 'is-in': montado }" style="--d-surco: 1.1s"><template v-for="(w, i) in linea2" :key="`b${i}`"><span class="brote"><span :style="{ '--i': linea1.length + i }">{{ w }}</span></span>{{ i < linea2.length - 1 ? ' ' : '' }}</template></span>
+          </span>
         </h1>
-        <p class="mt-5 max-w-[560px] text-lg leading-relaxed text-niebla/85">
-          Tenemos cuatro sistemas funcionando. Usá uno tal como viene, pedinos que lo adaptemos o lo hacemos a medida, con la misma base.
+        <p class="aparece mt-5 max-w-[560px] text-lg leading-relaxed text-niebla/85" style="--d: 460ms">
+          Diseñamos y desarrollamos sistemas a la medida de cada operación: ventas, agenda, caja, stock, facturación e integraciones. El software se adapta a tu forma de trabajar, no al revés.
         </p>
-        <div class="mt-7 flex flex-wrap gap-3">
+        <div class="aparece mt-7 flex flex-wrap gap-3" style="--d: 580ms">
           <a
-            href="#lotes"
-            class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-lima px-6 font-display text-base font-semibold text-petroleo transition-transform hover:-translate-y-0.5"
+            v-iman
+            href="#modulos"
+            class="group inline-flex min-h-12 items-center gap-2 rounded-xl bg-lima px-6 font-display text-base font-semibold text-petroleo transition-transform hover:-translate-y-0.5"
           >
-            Recorrer los lotes
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+            Ver proyectos
+            <svg class="transition-transform duration-300 group-hover:translate-y-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
           </a>
           <a
+            v-iman
             href="#presupuesto"
             class="inline-flex min-h-12 items-center rounded-xl px-6 font-display text-base font-semibold text-niebla ring-1 ring-niebla/30 transition-colors hover:bg-niebla/10"
           >
@@ -209,13 +240,13 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="pointer-events-none mt-6 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-niebla/70">
+      <div class="aparece pointer-events-none mt-6 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-niebla/70" style="--d: 760ms">
         <span class="hidden items-center gap-2 sm:flex">
           <PMark :size="14" tallo="#F4F6F0" bowl="#D6F46A" pie="#A9C8F5" />
-          Pasá el cursor: el campo responde. Hacé clic para sembrar.
+          Pasá el cursor por la grilla. Hacé clic para activar un módulo.
         </span>
-        <span class="sm:hidden">Tocá el campo para sembrar.</span>
-        <span aria-live="polite">{{ sembrados }} {{ sembrados === 1 ? 'lote sembrado' : 'lotes sembrados' }}</span>
+        <span class="sm:hidden">Tocá la grilla para activar módulos.</span>
+        <span aria-live="polite"><span :key="sembrados" :class="{ latido: sembrados > 0 }">{{ sembrados }}</span> {{ sembrados === 1 ? 'módulo activo' : 'módulos activos' }}</span>
       </div>
     </div>
   </section>

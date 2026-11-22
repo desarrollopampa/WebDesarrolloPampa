@@ -1,16 +1,15 @@
 import { ref } from 'vue'
 import type { LoteId } from '@/data/lotes'
 
-export type Modalidad = 'listo' | 'adaptado' | 'medida'
+export type Modalidad = 'cero' | 'reemplazo' | 'integrar'
 
-const loteElegido = ref<LoteId | null>(null)
+const partes = ref<LoteId[]>([])
 const modalidad = ref<Modalidad | null>(null)
 
 export function useSeleccion() {
   const pedirLote = (id: LoteId) => {
-    loteElegido.value = id
-    modalidad.value = id === 'medida' ? 'medida' : 'adaptado'
+    if (!partes.value.includes(id)) partes.value = [...partes.value, id]
     document.getElementById('presupuesto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-  return { loteElegido, modalidad, pedirLote }
+  return { partes, modalidad, pedirLote }
 }

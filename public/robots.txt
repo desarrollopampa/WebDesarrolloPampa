@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://desarrollopampa.com/sitemap.xml

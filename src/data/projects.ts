@@ -209,66 +209,39 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'travel-agency',
-    slug: 'travel-agency-enterprise-custom',
-    name: 'Plataformas a Medida para Agencias de Viajes y Empresas',
-    tagline: 'Sistemas a medida para gestión operativa turística, reservas mayoristas, itinerarios dinámicos y finanzas',
+    slug: 'agencia-viajes-sitio-panel',
+    name: 'Agencia de Viajes: Sitio Público y Panel de Salidas',
+    tagline: 'Catálogo de viajes grupales con salidas, cupos, precios desglosados y sitio en tres idiomas',
     category: 'custom',
     categoryLabel: 'Software a Medida',
-    accentColor: '#8b5cf6',
+    accentColor: '#0b6a7a',
     liveUrl: 'https://travel.desarrollopampa.com',
     shortDescription:
-      'Desarrollo a medida para agencias turísticas y empresas de servicios: unificación operativa de reservas hoteleras y aéreas, generador de itinerarios interactivos y cuentas corrientes bimonetarias.',
+      'Sitio público y panel para una agencia de viajes grupales: cada salida calcula su estado según cupo, vendidos y mínimo, y el precio publicado se valida contra su desglose.',
     fullDescription:
-      'Solución corporativa construida exclusivamente para resolver las complejidades operativas de agencias de viajes mayoristas, receptivas y empresas corporativas. La plataforma centraliza el ciclo completo de reservas turísticas (aéreos, hotelería, excursiones y traslados privados) con control riguroso de confirmaciones y fechas límite. Permite confeccionar cotizaciones e itinerarios dinámicos día por día, accesibles para el cliente final mediante portal web interactivo o exportables en PDF de diseño corporativo. Además, integra un módulo de tesorería y cuentas corrientes bimonetarias (ARS y USD) para pasajeros y operadores mayoristas, con liquidación automatizada de comisiones y conciliación bancaria adaptada a las reglas de negocio del cliente.',
-    deploymentModes: ['Dedicated Cloud', 'On-Premise', 'Private VPN'],
+      'Sitio y panel construidos para una agencia de viajes grupales. Cada viaje tiene salidas con cupo, lugares vendidos y mínimo para confirmar; el estado de la salida (abierta, confirmada, últimos lugares o agotada) se calcula solo y se refleja en las tarjetas y fichas. El precio por persona se arma con un desglose de vuelos, hotel, excursiones, traslados, asistencia e impuestos, y el build falla si la suma no coincide con la tarifa publicada. El sitio está en español, inglés y portugués, con modo claro y oscuro, y el panel administra viajes, agenda y clientes.',
+    deploymentModes: ['Sitio estático', 'Panel de gestión', 'ES · EN · PT'],
     techStack: {
-      backend: ['NestJS 11', 'Prisma', 'PostgreSQL', 'Redis'],
-      frontend: ['Vue 3', 'TypeScript', 'Tailwind CSS 4', 'PrimeVue'],
-      infrastructure: ['Docker', 'Linux VPS', 'Automated Backups'],
+      backend: [],
+      frontend: ['Astro 7', 'TypeScript'],
+      infrastructure: ['Sitio estático'],
     },
     highlights: [
       {
-        title: 'Gestión Operativa Integral de Reservas',
-        description:
-          'Tablero centralizado para coordinar servicios aéreos, hoteleros y terrestres, con seguimiento de estados de confirmación, emisión de vouchers y alertas de plazos de pago.',
+        title: 'Estado de salida calculado',
+        description: 'Abierta, confirmada, últimos lugares o agotada según cupo, vendidos y mínimo de cada salida.',
       },
       {
-        title: 'Constructor y Armado de Itinerarios Dinámicos',
-        description:
-          'Herramienta visual para armar itinerarios día a día con cálculo dinámico de costos y márgenes, generando una vista web interactiva para el pasajero y exportación a PDF profesional.',
+        title: 'Precio desglosado y validado',
+        description: 'Vuelos, hotel, excursiones, traslados, asistencia e impuestos deben sumar la tarifa publicada.',
       },
       {
-        title: 'Cuentas Corrientes Bimonetarias (ARS / USD)',
-        description:
-          'Manejo estricto de saldos en moneda dual, cobros parciales, aplicación de cotizaciones cambiarias oficiales o financieras y seguimiento de deudas con operadores mayoristas.',
-      },
-      {
-        title: 'Automatización Administrativa y Reglas de Negocio',
-        description:
-          'Eliminación de planillas de cálculo dispersas mediante flujos automáticos de liquidación de comisiones a vendedores, alertas de cobro y conciliación financiera integral.',
-      },
-      {
-        title: 'Arquitectura Segura y Adaptabilidad Total',
-        description:
-          'Desarrollo a medida con permisos basados en roles (RBAC), registro de auditoría de modificaciones y despliegue en infraestructura dedicada con copias de seguridad automatizadas.',
+        title: 'Sitio en tres idiomas',
+        description: 'Rutas en español, inglés y portugués con traducciones por viaje.',
       },
     ],
-    metrics: [
-      { label: 'Ahorro de tiempo administrativo', value: '75%' },
-      { label: 'Conciliación contable', value: '100% Automatizada' },
-      { label: 'Tiempo de cotización', value: '< 5 minutos' },
-      { label: 'Control de cobros', value: 'Cero discrepancias' },
-    ],
+    metrics: [],
     widgetType: 'travel-agency',
-    screenshots: [
-      {
-        src: '/projects/travel-itinerario.webp',
-        caption: 'Generador visual de itinerarios día a día con cotización multi-moneda',
-      },
-      {
-        src: '/projects/travel-finanzas.webp',
-        caption: 'Panel de cuentas corrientes bimonetarias ARS/USD y comisiones',
-      },
-    ],
+    screenshots: [],
   },
 ]
