@@ -9,7 +9,7 @@ export const PROJECTS: Project[] = [
     category: 'erp-pos',
     categoryLabel: 'ERP & Punto de Venta',
     accentColor: '#10b981',
-    liveUrl: 'https://demo-lubricentro.desarrollopampa.com',
+    liveUrl: 'https://test-lubricentro.desarrollopampa.com',
     shortDescription:
       'Solución robusta de punto de venta express y gestión de taller con facturación electrónica nativa AFIP/ARCA, control de stock fraccionado a granel y seguimiento histórico vehicular por patente.',
     fullDescription:
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
     category: 'saas',
     categoryLabel: 'SaaS & Reservas',
     accentColor: '#3b82f6',
-    liveUrl: 'https://miagenda.desarrollopampa.com',
+    liveUrl: 'https://miagenda.site',
     shortDescription:
       'Plataforma SaaS multi-tenant de agendamiento online con motor de concurrencia en Redis, cobro automático de turnos y señas vía MercadoPago Marketplace y recordatorios inteligentes por WhatsApp y SMS.',
     fullDescription:
@@ -146,7 +146,7 @@ export const PROJECTS: Project[] = [
     category: 'ecommerce',
     categoryLabel: 'E-Commerce',
     accentColor: '#f59e0b',
-    liveUrl: 'https://rive.desarrollopampa.com',
+    liveUrl: 'https://rive.com.ar',
     shortDescription:
       'Catálogo online de alto impacto visual y velocidad extrema con variantes complejas de producto, cierre de carrito conversacional vía WhatsApp y panel autogestivo con compresión WebP en Sharp.',
     fullDescription:
